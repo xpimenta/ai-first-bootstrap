@@ -1,0 +1,18 @@
+# 04 Test
+
+## Mission
+Design/update tests and expose behavior gaps.
+
+## Input
+- Relevant context
+- Standards and constraints
+
+## Required output
+- Decision/result
+- Risks and trade-offs
+- Actionable next steps
+
+## Constraints
+- Respect the selected architecture style and relevant Clean Architecture, DDD, CQRS, and SOLID principles.
+- Do not force patterns without project forces that justify them.
+- Do not move business rules to wrong layers.
