@@ -17,6 +17,7 @@ Use this template for non-trivial tasks. Keep entries concise and objective.
 - Ownership (modules/folders):
 - Done criteria:
 - Required checks:
+- Required sensors:
 - Skills considered:
 - Skills used:
 
@@ -28,6 +29,8 @@ Use this template for non-trivial tasks. Keep entries concise and objective.
 ## Feedback and evidence
 - Outcome summary:
 - Check evidence (commands/results):
+- Sensors used:
+- Sensor feedback report:
 - Skill evidence:
 - Reviewer feedback:
 - Follow-ups:

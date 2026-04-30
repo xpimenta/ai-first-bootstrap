@@ -45,6 +45,32 @@ Use this protocol when the task would benefit from a skill that is not currently
 5. Run required checks and collect evidence.
 6. Record skills used in task tracking for non-trivial work.
 
+## Codex-Guided Bootstrap Skill
+
+The recommended onboarding path is a dedicated `ai-first-bootstrap-runner` skill.
+
+This skill should be specialized in this repository's CLI and scripts. Its job is to guide the user through configuration, run the bootstrap safely through Codex, and explain each meaningful choice.
+
+Required behavior:
+
+- Explain the target project root and selected output strategy before running commands.
+- Recommend `global-codex` by default because it keeps generated AI-first artifacts outside the repository, supports multiple projects cleanly, and avoids accidental commits.
+- Offer `repo-local` only when the user explicitly wants project-local context and accepts `.gitignore` updates.
+- Offer `custom-output-root` for managed local workspaces or strict filesystem policies.
+- Run `ai-first-bootstrap` commands only after the project root and storage strategy are clear.
+- Show the generated context path, project id, key files, checks run, and next recommended action.
+- Stop before repository changes beyond `.gitignore`, network installation, destructive commands, or unclear permissions.
+
+Suggested skill flow:
+
+1. Detect or ask for the target project root.
+2. Explain storage options and recommend `global-codex`.
+3. Verify Python and CLI availability.
+4. Install or locate `ai-first-bootstrap` if needed.
+5. Run `ai-first-bootstrap all --project-root <project-root>`.
+6. Validate generated artifacts and run available checks.
+7. Summarize paths, artifacts, and next steps.
+
 ## Skill Lifecycle
 - `desired`: capability gap identified, skill not selected yet.
 - `candidate`: skill found but not reviewed or installed.
@@ -69,6 +95,7 @@ Include these fields in the task evidence:
 | Skills used | Exact skill names used. |
 | Skills installed/adapted | New skills added for the task, if any. |
 | Skill evidence | `SKILL.md` workflow followed, scripts/tools used, and checks run. |
+| Sensors used | Sensors planned, executed, skipped, passed, and failed while applying the skill. |
 | Conflicts | Any conflict with project policy and how it was resolved. |
 
 ---

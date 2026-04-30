@@ -11,6 +11,8 @@ Implement changes incrementally while preserving architecture boundaries.
 - Decision/result
 - Risks and trade-offs
 - Actionable next steps
+- Sensors planned/executed/skipped and results
+- Sensor feedback report link when created
 
 ## Constraints
 - Respect the selected architecture style and relevant Clean Architecture, DDD, CQRS, and SOLID principles.

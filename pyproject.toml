@@ -9,7 +9,7 @@ description = "Bootstrap IA First governance for .NET projects"
 readme = "README.md"
 requires-python = ">=3.10"
 authors = [{ name = "JoaoDeBarro Team" }]
-license = { text = "Proprietary" }
+license = { text = "Apache-2.0" }
 
 [project.scripts]
 ai-first-bootstrap = "ai_first_bootstrap.cli:main"

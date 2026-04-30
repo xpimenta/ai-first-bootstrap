@@ -44,3 +44,5 @@ Identify, prioritize, and drive remediation of common application security risks
 - Findings by severity with affected scope.
 - Remediation actions executed.
 - Residual risk and explicit acceptance (if any).
+- Sensors planned/executed/skipped and results.
+- Sensor feedback report link when created.

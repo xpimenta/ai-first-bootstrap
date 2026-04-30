@@ -56,6 +56,16 @@ Reference: `docs/ai-agents/07-routing-policy.md`
 Reference: `docs/ai-agents/11-skills-usage-policy.md`
 Reference: `docs/ai-agents/12-skills-catalog.md`
 
+## Codex-guided bootstrap policy
+- The preferred onboarding path is a dedicated `ai-first-bootstrap-runner` skill executed through Codex.
+- The skill should guide the user step by step, explain what will be created, and show the selected storage strategy before running commands.
+- `global-codex` must be presented as the default recommendation because it keeps AI-first artifacts outside the project repository, supports multiple projects cleanly, and reduces accidental commits.
+- `repo-local` should be used only when the user explicitly wants project-local context and accepts `.gitignore` updates.
+- A custom output path is appropriate when teams have a managed local workspace, shared development image, or strict filesystem policy.
+- The skill may run CLI scripts autonomously only after scope, target project root, storage strategy, and stop conditions are clear.
+- The skill must show the resulting paths, generated artifacts, checks executed, and any manual follow-up needed.
+- The skill must stop and ask before modifying repository files beyond `.gitignore` or before running commands with network or installation impact.
+
 ## Context engineering policy (mandatory)
 - Treat context as a system: project rules + task instructions + available tools/interfaces + relevant code.
 - Keep context minimal and relevant for the current task; avoid loading broad, generic, or duplicated guidance.
@@ -67,6 +77,20 @@ Reference: `docs/ai-agents/12-skills-catalog.md`
 - Do not assume instructions are deterministic guarantees; enforce quality with explicit gates.
 
 Reference: `docs/ai-agents/08-context-engineering-policy.md`
+
+## Sensors feedback policy (mandatory)
+- Guides tell agents how to act. Sensors tell agents whether the action was good enough.
+- Every non-trivial task must define the required sensors before execution starts.
+- Agents must record which sensors were planned, executed, skipped, passed, and failed.
+- Required sensors can include static analysis, build, tests, coverage, security scans, review agents, runtime checks, browser checks, and governance checks.
+- A task is not `done` when required sensors fail without explicit risk acceptance.
+- Use `scripts/ai-quality-gate.sh` as the baseline sensor runner when no project-specific runner exists.
+- Use `ai-first-bootstrap sensors --watch` as the local sensors sidecar during coding sessions when continuous feedback is useful.
+- Use `docs/templates/sensor-feedback-report.md` when sensor output needs structured task evidence.
+- Prefer fast sensors during coding, medium sensors before completion, and heavy sensors for PR, scheduled, or critical-change workflows.
+
+Reference: `docs/30-delivery-ops/sensors-feedback-policy.md`
+Reference: `docs/templates/sensor-feedback-report.md`
 
 ## Task intake protocol (chat-first, mandatory for non-trivial work)
 - Do not require a file/template for task intake by default.
@@ -97,4 +121,4 @@ Reference: `docs/ai-agents/08-context-engineering-policy.md`
 - A task is not `done` if critical/high security findings remain unresolved without explicit risk acceptance.
 
 ## Trust policy
-AI output moves forward only when acceptance criteria are explicit, tests are updated, build/tests pass, and human review approves.
+AI output moves forward only when acceptance criteria are explicit, sensors/checks are executed and recorded, tests are updated when needed, build/tests pass, and human review approves.

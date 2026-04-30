@@ -216,3 +216,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# Local AI-first artifacts
+.codex/
+.codex-test/
+**/sensor-feedback-report.generated.md
+**/sensors-sidecar-status.md

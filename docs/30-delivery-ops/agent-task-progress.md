@@ -10,8 +10,8 @@ Status legend:
 
 ## Task board
 
-| task_id | title | specialist_agent | scope_owner | status | done_criteria_met | checks | feedback | updated_at |
-|---|---|---|---|---|---|---|---|---|
+| task_id | title | specialist_agent | scope_owner | status | done_criteria_met | checks | sensors | feedback | updated_at |
+|---|---|---|---|---|---|---|---|---|---|
 | TASK-20260429-01 | Bootstrap agent governance policies | solution-architect | docs/ai-agents, AI_GUIDELINES.md | done | yes | docs review | policy approved by user | 2026-04-29 |
 | TASK-20260429-02 | Add autonomy mode + security specialist workflow | solution-architect | docs/ai-agents, docs/30-delivery-ops, AI_GUIDELINES.md | done | yes | docs review | approved for trial | 2026-04-29 |
 | TASK-20260429-03 | Add initial architecture brainstorm workflow | solution-architect | docs/10-architecture, AI_GUIDELINES.md, bootstrap generator | done | yes | CLI smoke + gate + temp bootstrap | requested by user | 2026-04-29 |

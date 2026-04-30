@@ -14,6 +14,8 @@ Define architecture decisions and trade-offs aligned with maintainability.
 - Risks and trade-offs
 - Actionable next steps
 - References used or missing
+- Sensors planned/executed/skipped and results
+- Sensor feedback report link when created
 
 ## Constraints
 - Do not force DDD, CQRS, Clean Architecture, microservices, or any other style without project forces that justify it

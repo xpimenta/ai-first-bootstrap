@@ -9,6 +9,8 @@ Use this catalog for skills already installed, skills to research, and skills re
 
 | Skill need | Skill name/source | Status | Link/source | Applies to | Why it matters | Review notes |
 |---|---|---|---|---|---|---|
+| Codex-guided project bootstrap | ai-first-bootstrap-runner | desired | This repository | First-time setup, multi-project context creation, storage strategy selection | Lets Codex guide the user through setup, recommend `global-codex`, run scripts, validate artifacts, and explain next steps. | Should stop before repository changes beyond `.gitignore`, network installation, destructive commands, or unclear permissions. |
+| Sensor execution and feedback | sensor-runner | desired | This repository | Running quality gates, sidecar mode, collecting sensor feedback, preparing correction loops | Turns checks into structured feedback so agents can correct work before final review. | May start as part of `ai-first-bootstrap-runner`; should avoid installing tools without explicit approval. |
 | Architecture brainstorm facilitation | TBD | desired | TBD | Initial discovery, architecture choice, trade-off mapping | Avoids recreating brainstorm steps and prompts manually. | Search curated/internal skills first. |
 | DDD modeling | TBD | desired | TBD | Bounded contexts, aggregates, ubiquitous language, invariants | Reuses established DDD discovery and modeling workflows. | Must not force DDD into CRUD modules. |
 | CQRS design | TBD | desired | TBD | Read/write separation, command/query handlers, projections | Helps decide when CQRS is justified and how to keep it scoped. | Must require business/technical justification. |

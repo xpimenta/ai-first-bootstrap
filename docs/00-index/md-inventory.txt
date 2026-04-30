@@ -3,9 +3,11 @@ README.md
 docs/00-index/README.md
 docs/00-index/ai-retrospective-log.md
 docs/00-index/documentation-catalog.md
+docs/00-product/product-spec.md
 docs/10-architecture/architecture-brainstorm.md
 docs/10-architecture/current-architecture-snapshot.md
 docs/30-delivery-ops/agent-task-progress.md
+docs/30-delivery-ops/sensors-feedback-policy.md
 docs/ai-agents/00-documentation-curator.md
 docs/ai-agents/01-solution-architect.md
 docs/ai-agents/02-spec-analyst.md
@@ -21,4 +23,5 @@ docs/ai-agents/11-skills-usage-policy.md
 docs/ai-agents/12-skills-catalog.md
 docs/templates/agent-task-entry-template.md
 docs/templates/doc-template.md
+docs/templates/sensor-feedback-report.md
 tests/test_smoke.md
